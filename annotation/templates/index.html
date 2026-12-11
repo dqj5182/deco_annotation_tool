@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DECO Contact Annotator</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">
+    {"imports":{"three":"/static/vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"/static/vendor/OrbitControls.js"}}
+  </script>
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <header><strong>DECO</strong><span>Contact Annotator</span></header>
+  <main>
+    <div class="heading">
+      <div><h1>DECO: Dense Estimation of 3D Human-Scene Contact In The Wild</h1><p>Paint every body surface touching an object or the scene, including hidden contact you can infer.</p></div>
+    </div>
+    <div class="workspace">
+      <section class="panel reference" aria-label="Reference image">
+        <div class="photo"><img id="photo" alt="Reference for contact annotation"></div>
+        <div class="reference-footer" id="image-name"></div>
+      </section>
+      <section class="panel editor" aria-label="SMPL annotation canvas">
+        <div class="toolbar">
+          <div class="modes" role="group" aria-label="Tool">
+            <button id="orbit" aria-pressed="true">Orbit</button><button id="draw" aria-pressed="false">Draw</button><button id="erase" aria-pressed="false">Erase</button>
+          </div>
+          <label class="brush">Brush <input aria-label="Brush size" id="brush" type="range" min="1" max="10" value="3"><output id="radius"></output></label>
+          <button id="reset">Reset view</button><button id="clear">Clear all draw</button>
+        </div>
+        <div class="labels">
+          <div id="palette" role="group" aria-label="Contact labels"></div>
+          <form id="label-form"><input id="label-name" aria-label="Object label" placeholder="Object label (optional)" maxlength="80" required><button>Add label</button></form>
+        </div>
+        <div id="viewport"><span id="view-label">SMPL · 6,890 vertices</span></div>
+        <div class="viewport-footer"><span>Left drag to rotate in Orbit or paint in Draw/Erase · Right drag to rotate · Middle drag to pan · Scroll to zoom</span><span id="count"></span></div>
+      </section>
+    </div>
+    <footer>
+      <div class="actions"><span id="status" role="status">Loading mesh and tasks…</span><button class="primary" id="submit" disabled>Save contact</button></div>
+    </footer>
+    <section aria-labelledby="gallery-title">
+      <div class="gallery-heading"><h2 id="gallery-title">Images</h2>
+        <button id="upload" disabled>Upload image</button>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <div id="gallery"></div>
+    </section>
+  </main>
+</body>
+</html>
